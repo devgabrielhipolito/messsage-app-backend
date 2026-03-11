@@ -8,10 +8,7 @@ import {
 
 export class CreateUser {
     @IsString()
-    firstName: string;
-
-    @IsString()
-    lastName: string;
+    fullName: string;
 
     @IsEmail()
     email: string;

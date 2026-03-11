@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUser } from './dto/create-create-user.dto';
 import { UsersRepository } from './user.repository';
+import { UserFilterDto } from './dto/user-filter.dto';
 
 @Injectable()
 export class UserService {
@@ -14,7 +15,7 @@ export class UserService {
         return this.userRepository.findEmail(email);
     }
 
-    async getUsers() {
-        return await this.userRepository.getUsers();
+    async getUsers(data: UserFilterDto) {
+        return await this.userRepository.getUsers(data);
     }
 }

@@ -35,17 +35,16 @@ export class AuthService {
             }
 
             const token = await this.jwtService.sign({
+                sub: userExists.id,
                 email: userExists.email,
-                firstName: userExists.firstName,
-                lastName: userExists.lastName,
+                fullName: userExists.fullName,
                 birthday: userExists.birthday,
             });
 
             return {
                 acessToken: token,
                 email: userExists.email,
-                firtName: userExists.firstName,
-                lastName: userExists.lastName,
+                fullName: userExists.fullName,
                 phone: userExists.phone,
                 birthday: userExists.birthday,
             };
